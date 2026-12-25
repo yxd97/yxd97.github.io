@@ -1,33 +1,56 @@
-{% assign sidebar = site.data.data.sidebar %}
-<div class="sidebar-wrapper">
-
-  <div class="profile-container">
-
-    {% if sidebar.avatar %}
-    <img class="avatar" src="{{ site.baseurl }}/assets/images/{{ sidebar.avatar }}" alt="profile picture" />
-    {% endif %}
-
-    {% if sidebar.name %}
-    <h1 class="name">{{ sidebar.name }}</h1>
-    {% endif %}
-
-    {% if sidebar.tagline %}
-    <h3 class="tagline">{{ sidebar.tagline }}</h3>
-    {% endif %}
-
-  </div><!--//profile-container-->
-
-  {% include contact.html %}
-
-  {% if sidebar.education %}
-    {% include education.html %}
-  {% endif %}
-
-  {% include language.html %}
-  {% include interests.html %}
-
-  {% if sidebar.about %}
-    {% include about.html %}
-  {% endif %}
-
-</div><!--//sidebar-wrapper-->
+{%- assign p = cv.profile -%}
+{%- assign pdf_en = '/assets/cv.pdf' | relative_url -%}
+{%- assign pdf_zh = '/assets/CV__zh_cn_.pdf' | relative_url -%}
+<aside class="sidebar">
+<div class="sidebar-inner">
+<div class="profile">
+{%- if p.avatar %}
+<img class="avatar" src="{{ '/assets/images/' | append: p.avatar | relative_url }}" alt="{{ p.name | escape }}" width="112" height="112">
+{%- endif %}
+<div class="identity">
+<h1 class="name">{{ p.name | escape }}</h1>
+{%- if p.tagline %}
+<p class="tagline">{{ p.tagline | escape }}</p>
+{%- endif %}
+</div>
+</div>
+<ul class="contact">
+{%- if p.email %}
+<li><a href="mailto:{{ p.email | escape }}">{% include icon.html name="envelope-simple" %}<span>{{ p.email | escape }}</span></a></li>
+{%- endif %}
+{%- if p.phone %}
+<li><a href="{{ p.phone | cv_tel }}">{% include icon.html name="phone" %}<span>{{ p.phone | escape }}</span></a></li>
+{%- endif %}
+{%- if p.location %}
+<li><span class="row">{% include icon.html name="map-pin" %}<span>{{ p.location | escape }}</span></span></li>
+{%- endif %}
+{%- if p.address %}
+<li><span class="row">{% include icon.html name="buildings" %}<span>{% for line in p.address %}{{ line | escape }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</span></span></li>
+{%- endif %}
+{%- if p.website %}
+<li><a href="{{ p.website | escape }}">{% include icon.html name="globe" %}<span>{{ p.website | remove_first: 'https://' | remove_first: 'http://' | escape }}</span></a></li>
+{%- endif %}
+{%- if p.github %}
+<li><a href="https://github.com/{{ p.github | escape }}" aria-label="GitHub: {{ p.github | escape }}">{% include icon.html name="github-logo" %}<span>{{ p.github | escape }}</span></a></li>
+{%- endif %}
+{%- if p.linkedin %}
+<li><a href="https://linkedin.com/in/{{ p.linkedin | escape }}" aria-label="LinkedIn: {{ p.linkedin | escape }}">{% include icon.html name="linkedin-logo" %}<span>{{ p.linkedin | escape }}</span></a></li>
+{%- endif %}
+{%- capture link_en -%}
+<li><a href="{{ pdf_en }}" hreflang="en" type="application/pdf">{% include icon.html name="file-text" %}<span>{{ cv.labels.pdf_en | escape }}</span></a></li>
+{%- endcapture -%}
+{%- capture link_zh -%}
+<li><a href="{{ pdf_zh }}" hreflang="zh-CN" type="application/pdf">{% include icon.html name="file-text" %}<span>{{ cv.labels.pdf_zh | escape }}</span></a></li>
+{%- endcapture -%}
+{%- if page.lang == "zh" %}
+{{ link_zh }}
+{{ link_en }}
+<li><a href="{{ '/' | relative_url }}" hreflang="en" data-lang-switch>{% include icon.html name="translate" %}<span>{{ cv.labels.switch_lang | escape }}</span></a></li>
+{%- else %}
+{{ link_en }}
+{{ link_zh }}
+<li><a href="{{ '/zh/' | relative_url }}" hreflang="zh-CN" data-lang-switch>{% include icon.html name="translate" %}<span>{{ cv.labels.switch_lang | escape }}</span></a></li>
+{%- endif %}
+</ul>
+</div>
+</aside>
