@@ -1,2 +1,11 @@
-# Shell scripts run in WSL/Linux and must keep LF line endings.
-*.sh text eol=lf
+# Normalize all text files to LF in the working tree, whatever core.autocrlf
+# says. Windows and Linux then read byte-identical sources, so the two
+# builds (_site) can be compared file by file.
+* text=auto eol=lf
+
+# Binary files: never convert, never diff as text.
+*.pdf binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.ico binary

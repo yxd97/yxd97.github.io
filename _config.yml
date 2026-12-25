@@ -9,8 +9,6 @@ url: 'yxd97.github.io'
 #baseurl: '/online-cv'
 
 description: Yixiao Du's personal website
-# Style will be applied only after restarting the build or serve. Just choose one of the options.
-theme_skin: turquoise # blue turquoise green berry orange ceramic teal oceanstale
 chrome_mobile_color: #use hex colors (ex:#1976d2) or leave empty if you don't want a color for chrome mobile searchbar
 
 # Tracker
@@ -25,6 +23,15 @@ sass:
 # Build settings
 exclude:
   - scripts/
+  - docs/
+  - cv/
+  - node_modules/
+  - Rakefile
+  - package.json
+  - package-lock.json
+  - mise.toml
+  - README.md
+  - LICENSE.md
 compress-site: yes
 
 encoding: "utf-8"
