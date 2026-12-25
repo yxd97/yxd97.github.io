@@ -14,6 +14,9 @@ require "json"
 require "rbconfig"
 require "timeout"
 
+$stdout.sync = true
+$stderr.sync = true
+
 ROOT = __dir__
 WINDOWS = Gem.win_platform?
 

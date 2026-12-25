@@ -36,6 +36,7 @@ concurrency:
 jobs:
   # Build job
   build:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     env:
       # Typst: version comes from mise.toml (same as local WSL builds).
@@ -78,8 +79,8 @@ jobs:
           rm typst.tar.xz
       - name: Install PDF fonts
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-texgyre fonts-noto-cjk
+          sudo timeout 300 apt-get update
+          sudo timeout 300 apt-get install -y --no-install-recommends fonts-texgyre fonts-noto-cjk
       - name: Check tool versions
         run: |
           typst --version
@@ -103,6 +104,7 @@ jobs:
 
   # Deployment job
   deploy:
+    timeout-minutes: 30
     if: github.event_name != 'pull_request'
     environment:
       name: github-pages

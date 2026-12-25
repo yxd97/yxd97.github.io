@@ -177,6 +177,9 @@ module CvCheck
     profile = data["profile"]
     labels = data["labels"]
     add.call(where.call(profile, "name"), "required field is missing") unless text?(profile["name"])
+    if data.key?("footer") && !data["footer"].is_a?(String)
+      add.call("footer", "must be text, got #{data['footer'].class}; put it in quotes")
+    end
 
     add.call(where.call(labels, "date"), "required field is missing") unless text?(labels["date"])
     add.call(where.call(labels, "present"), "required field is missing") unless text?(labels["present"])
@@ -200,7 +203,9 @@ module CvCheck
 
   def check_section(section, id, where, add)
     if id == "about"
-      unless section["paragraphs"].is_a?(Array)
+      if section["paragraphs"].is_a?(Array)
+        check_rich_list(section, "paragraphs", where, add)
+      else
         add.call(where.call(section, "paragraphs"), "required list is missing")
       end
       return
@@ -224,6 +229,22 @@ module CvCheck
         add.call(where.call(item, "title"), "required field is missing") unless text?(item["title"])
       end
       check_dates(item, where, add, single: id == "publications")
+      check_rich_list(item, "bullets", where, add) if item.key?("bullets")
+    end
+  end
+
+  # A rich-text list (bullets, paragraphs): must be a list of strings.
+  def check_rich_list(node, key, where, add)
+    list = node[key]
+    unless list.is_a?(Array)
+      add.call(where.call(node, key), "must be a list (one entry per '- ' line), got #{list.class}")
+      return
+    end
+    list.each_with_index do |entry, i|
+      next if entry.is_a?(String)
+
+      add.call(join(where.call(node, key), i),
+               "must be text, got #{entry.class}; a 'word: ...' entry is read as a mapping, so put the entry in quotes")
     end
   end
 
@@ -239,6 +260,9 @@ module CvCheck
 
   def check_skill(item, where, add)
     add.call(where.call(item, "category"), "required field is missing (use \"\" for no category name)") unless item["category"].is_a?(String)
+    if item.key?("skills") && !item["skills"].is_a?(Array)
+      add.call(where.call(item, "skills"), "must be a list, e.g. [Verilog, C++], got #{item['skills'].class}")
+    end
     return if item.key?("skills") || item.key?("note")
 
     add.call(where.call(item, "skills"), "needs 'skills' or 'note'")
