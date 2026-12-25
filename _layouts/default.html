@@ -1,25 +1,21 @@
----
-#Add "layout: compress" here to compress the html code
----
+{%- assign cv = site.data.cv | cv_resolve: page.lang, "web" -%}
+{%- if page.lang == "zh" -%}{%- assign html_lang = "zh-CN" -%}{%- else -%}{%- assign html_lang = "en" -%}{%- endif -%}
 <!DOCTYPE html>
-<!--[if IE 8]> <html lang="en" class="ie8"> <![endif]-->
-<!--[if IE 9]> <html lang="en" class="ie9"> <![endif]-->
-<!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
+<html lang="{{ html_lang }}">
 {% include head.html %}
-
 <body>
-  <div class="wrapper">
-    {% include sidebar.html %}
-
-    <div class="main-wrapper">
-        {{ content }}
-    </div>
-  </div>
-
-  {% include footer.html %}
-
-{% include scripts.html %}
+<div class="page" id="page">
+{% include sidebar.html %}
+<main class="main">
+{%- for section in cv.sections -%}
+{%- if section.paragraphs or section.items -%}
+{% include section.html %}
+{%- endif -%}
+{%- endfor -%}
+{% include footer.html %}
+</main>
+</div>
+<script src="{{ '/assets/js/lang-switch.js' | relative_url }}" defer></script>
+{% if site.analytics %}{% include analytics.html %}{% endif %}
 </body>
-
 </html>
-

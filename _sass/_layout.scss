@@ -1,0 +1,91 @@
+@use "tokens" as *;
+
+// Page: navy sidebar on the left, white content on the right.
+
+.page {
+  display: flex;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.sidebar {
+  flex: 0 0 360px;
+  border-radius: 24px;
+  background: $navy;
+  color: $side-text;
+}
+
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 64px 40px;
+}
+
+// Keep the sidebar in view while the content scrolls, when it fits.
+@media (min-width: $stack) and (min-height: 800px) {
+  .sidebar-inner {
+    position: sticky;
+    top: 40px;
+  }
+}
+
+.main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: 64px 80px;
+}
+
+@media (max-width: $wide - 1px) {
+  .sidebar {
+    flex-basis: 304px;
+  }
+
+  .sidebar-inner {
+    padding: 56px 32px;
+  }
+
+  .main {
+    padding: 56px 48px;
+  }
+}
+
+// Narrow screens: the sidebar becomes a compact block on top.
+@media (max-width: $stack - 1px) {
+  .page {
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .sidebar {
+    flex: none;
+  }
+
+  .sidebar-inner {
+    gap: 24px;
+    padding: 32px;
+  }
+
+  .main {
+    gap: 40px;
+    padding: 40px 16px;
+  }
+}
+
+@media (max-width: 599px) {
+  .page {
+    padding: 16px;
+  }
+
+  .sidebar-inner {
+    padding: 24px;
+  }
+
+  .main {
+    padding: 40px 8px;
+  }
+}

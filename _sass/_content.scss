@@ -1,0 +1,126 @@
+@use "tokens" as *;
+
+.section h2 {
+  margin-bottom: 24px;
+  color: $navy;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// Entries: education, experience, awards, papers, ...
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  list-style: none;
+}
+
+.entry,
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 16px;
+}
+
+.entry-title,
+.paper-title {
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.date,
+.meta {
+  color: $muted;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.date {
+  white-space: nowrap;
+}
+
+.meta strong {
+  color: $text;
+}
+
+.venue {
+  font-style: italic;
+}
+
+.award {
+  color: $text;
+  font-weight: 600;
+}
+
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  padding-left: 20px;
+  list-style: disc;
+
+  li::marker {
+    color: $muted;
+  }
+}
+
+// Skills: category on the left, list on the right.
+
+.skills {
+  display: grid;
+  grid-template-columns: fit-content(280px) minmax(0, 1fr);
+  gap: 16px 32px;
+}
+
+.skill {
+  display: contents;
+}
+
+.skills dt {
+  grid-column: 1;
+  font-weight: 600;
+}
+
+.skills dd {
+  grid-column: 2;
+}
+
+@media (max-width: 599px) {
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .skill {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    & + & {
+      margin-top: 16px;
+    }
+  }
+}
+
+.footer {
+  color: $muted;
+  font-size: 14px;
+  line-height: 20px;
+}
