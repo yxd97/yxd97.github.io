@@ -121,7 +121,7 @@ date: [2020-08, present]      # 在读 / 在职
 
 显示的样子由 `labels` 决定：
 
-- 英文：`May 2025 – Aug. 2025`、`Aug. 2020 – Present`
+- 英文：`May 2025 – Aug. 2025`、`Aug. 2020 – present`（「至今」的英文写法由 `labels.present` 决定，当前是小写 `present`）
 - 中文：`2025/5 – 2025/8`、`2020/8 – 至今`
 
 ### 2.4 加粗、斜体、链接
@@ -157,9 +157,9 @@ self: Yixiao Du
 | `tagline` | | `Ph.D. candidate at Cornell University` | 一句话身份 |
 | `email` | | | 邮箱 |
 | `phone` | | | 电话 |
-| `location` | | `{en: "Ithaca, NY, USA", zh: …}` | 所在地，纯文字 |
+| `location` | | `{en: "Ithaca, NY, USA", zh: …}` | 所在地，纯文字。PDF 抬头只在没有 `address` 时才显示 `location` |
 | `github` | | `yxd97` | 只写用户名 |
-| `linkedin` | | `yixiao-du` | 只写 `linkedin.com/in/` 后面那段 |
+| `linkedin` | | `your-id` | 只写 `linkedin.com/in/` 后面那段 |
 | `website` | | `"https://yxd97.github.io"` | 个人主页 |
 | `address` | | 两行的列表 | 通信地址，每行一项 |
 
@@ -215,7 +215,7 @@ About Me：
 |---|---|---|
 | `title` | 是 | 学校、公司、奖项、项目名 |
 | `subtitle` | | 学位、职位、颁奖单位、项目简介 |
-| `link` | | 网址。有的话，`title` 变成链接 |
+| `link` | | 网址。网站上标题变成链接；PDF 在标题后面显示网址 |
 | `date` | | 见 2.3 |
 | `location` | | 地点 |
 | `advisor` | | 导师名字 |
@@ -297,54 +297,66 @@ About Me：
 
 - 缩进只用空格。
 
-构建时的数据检查会报出错误的位置，例如 `sections[2].items[0].title`。
+构建时的数据检查会报出错误的位置，例如 `sections[2].items[0].title`。除上面几点外，数据检查还会挡住这些情形：
+
+- 要点、段落写成了非字符串（例如含冒号却没加引号，被 YAML 当成键值对）。
+- 应该写成列表的字段（如 `bullets`、`authors`、`skills`）写成了别的类型。
 
 ## 3. 本机环境
 
-必需软件（版本待核对）：
+必需软件：
 
-| 软件 | 用途 | 本机版本 |
+| 软件 | 用途 | 版本 |
 |---|---|---|
-| Ruby | Jekyll | 3.4（Windows 用 RubyInstaller；版本见 `.ruby-version`） |
-| Node.js | 取网站字体和图标（`npm`） | 22 |
-| Typst | 生成 PDF | 0.15.1 |
-| 字体 TeX Gyre Pagella | 英文 PDF 的字体 | |
+| Ruby | Jekyll | 3.4.13（见 `.ruby-version`；Windows 用 RubyInstaller） |
+| Bundler | 安装 gem | 4.1.4（见 `Gemfile.lock`） |
+| Node.js | 取网站字体（`npm`） | 22.17.0（见 `mise.toml`） |
+| Typst | 生成 PDF | 0.15.1（见 `mise.toml`）。Windows 运行 `winget install Typst.Typst`；`Rakefile` 会自动到 winget 安装目录里找。也可以设环境变量 `TYPST` 指向 `typst` 的完整路径 |
+| 字体 TeX Gyre Pagella | 英文 PDF 的字体 | Windows 上没装时，`Rakefile` 会到 TeX Live 的 `tex-gyre` 目录里找 |
 | 字体 Noto Serif CJK SC | 中文 PDF 的字体 | |
 | 可选：WSL | 在 Linux 上构建并和 Windows 的结果对比 | |
 
-WSL 里需要的软件包：`fonts-texgyre`、`fonts-noto-cjk`、`poppler-utils`（待核对）。node 和 typst 在 WSL 里的安装方式见 `scripts/ci-wsl.sh`（待核对）。
+WSL 里需要：
+
+- apt 包：`fonts-texgyre`、`fonts-noto-cjk`、`poppler-utils`。
+- `mise`（`~/.local/bin/mise`，或在 `PATH` 上）和 `git`。
+
+`scripts/ci-wsl.sh` 用 mise 安装 Ruby（版本取自 `.ruby-version`）、Node.js 和 Typst（版本取自 `mise.toml`）。缓存放在 `~/.cache/yxd97-ci`。
 
 首次使用：
 
 ```
 git clone https://github.com/yxd97/yxd97.github.io
 cd yxd97.github.io
-gem install bundler
 rake setup
 ```
 
-`rake setup` 做 3 件事（待核对）：
+`rake setup` 做 3 件事，按顺序：
 
 1. 把 git 钩子目录设为 `.githooks`（`git config core.hooksPath .githooks`）。
 2. 运行 `npm ci`。
 3. 运行 `bundle install`。
 
+首次必须直接运行 `rake setup`。不能写 `bundle exec rake setup`：新环境里 gem 还没装，会报 `Bundler::GemNotFound`。
+
 ## 4. 日常命令
 
 | 命令 | 作用 |
 |---|---|
-| `rake serve` | 生成字体和 PDF，启动本地预览（<http://localhost:4000>，改文件后自动刷新） |
-| `rake check` | 构建，检查数据，检查站内链接，在 WSL 里再构建一次并对比 |
-| `rake build` | 生成字体、PDF，再构建网站到 `_site/` |
+| `rake serve` | 依次运行数据检查、`fonts`、`pdf`，再启动本地预览（<http://localhost:4000>）。PDF 只在启动时生成一次。之后改 `_data/cv.yml`，网页会刷新，PDF 不会更新。要更新 PDF，重启 `rake serve` 或运行 `rake pdf` |
+| `rake build` | 依次运行数据检查、`fonts`、`pdf`，再用生产模式构建网站到 `_site/` |
+| `rake data` | 检查 `_data/cv.yml`（结构、必填字段、日期） |
+| `rake test` | 运行数据检查的自测（`scripts/test_check_data.rb`） |
+| `rake links` | 检查 `_site/` 里的站内链接、图片和锚点。先运行 `rake build` |
+| `rake wsl` | 在 WSL 里再构建一次，和 Windows 的 `_site/` 对比。在 Linux 和 macOS 上打印 skipped |
+| `rake check` | 依次运行 `data`、`test`、`build`、`links`、`wsl` |
 | `rake pdf` | 只生成两份 PDF |
-| `rake fonts` | 只从 npm 包复制网站字体到 `assets/fonts/` |
+| `rake fonts` | 先删除 `assets/fonts/`，再从 npm 包复制网站字体进去 |
 | `rake setup` | 首次设置，见第 3 节 |
 
-命令的确切行为待核对。
+推送前自动检查：`git push` 会触发 `.githooks/pre-push`，它运行 `bundle exec rake check`。检查失败时，推送被拒绝。先修复错误，再推送。`git push --no-verify` 可跳过一次检查。
 
-推送前自动检查：`git push` 会触发 `.githooks/pre-push`，它运行 `rake check`。检查失败时，推送被拒绝。先修复错误，再推送。
-
-`rake check` 的 WSL 对比需要 WSL。如果没有 WSL，这一步无法运行（待核对）。
+没有 WSL 时：Windows 上找不到 `wsl`，`rake check` 打印 `ERROR: wsl not found…` 并失败，钩子会挡住推送。变通做法：先运行 `rake build links`，通过后运行 `git push --no-verify`。
 
 不提交这些生成的文件：`assets/fonts/`、`assets/cv.pdf`、`assets/CV__zh_cn_.pdf`、`_site/`、`node_modules/`。
 
@@ -355,19 +367,24 @@ rake setup
 3. 检查通过后，合并 PR。
 4. 合并到 `master` 后，Actions 自动构建并部署到 GitHub Pages。
 
-CI 也会安装 Typst 和 PDF 字体（待核对）。
+CI 的构建步骤：
+
+1. 从 `mise.toml` 读取 Node.js 和 Typst 的版本。
+2. 从 GitHub release 下载 Typst，并校验 sha256。改 `mise.toml` 里的 Typst 版本时，必须同步改 workflow 里的 `TYPST_SHA256`，否则构建失败。
+3. 用 apt 安装 `fonts-texgyre`、`fonts-noto-cjk`。
+4. 依次运行 `rake data test`、`rake build`、`rake links`。
+
+CI 不做 WSL 对比。在 Actions 页面手动运行 workflow 也会部署。
 
 ## 6. 文件夹一览
-
-目录以设计为准，部分待核对。
 
 | 路径 | 内容 |
 |---|---|
 | `_data/cv.yml` | 全部内容。日常只改这个文件 |
-| `cv/cv.typ` | PDF 的 Typst 模板（待核对） |
-| `_plugins/` | Jekyll 插件：多语言过滤器、`only` 过滤、数据检查（待核对） |
+| `cv/cv.typ` | PDF 的 Typst 模板 |
+| `_plugins/cv_filters.rb` | 唯一的 Jekyll 插件：多语言解析、`only` 过滤、日期、作者加粗、富文本 |
 | `_layouts/` | 页面布局 |
-| `_includes/` | 页面片段（侧栏、章节、图标、统计脚本等）（待核对） |
+| `_includes/` | 页面片段：`head`、`sidebar`、`section`、`footer`、`analytics`、`icon.html`，以及 `icons/*.svg`（9 个 Phosphor 图标） |
 | `_sass/` | 样式源文件 |
 | `assets/css/` | 样式入口 |
 | `assets/js/` | 无刷新切换语言的脚本 |
@@ -375,14 +392,25 @@ CI 也会安装 Typst 和 PDF 字体（待核对）。
 | `assets/fonts/` | 网站字体。`rake fonts` 生成，不提交 |
 | `assets/cv.pdf`、`assets/CV__zh_cn_.pdf` | 英文、中文 PDF。`rake pdf` 生成，不提交 |
 | `index.html`、`zh/index.html` | 英文页（`/`）和中文页（`/zh/`） |
+| `favicon.ico` | 网站图标 |
 | `Rakefile` | 上面的 `rake` 命令 |
-| `package.json` | 字体和图标的 npm 包 |
+| `mise.toml` | Node.js 和 Typst 的版本（WSL 和 CI 用） |
+| `.ruby-version` | Ruby 版本 |
+| `Gemfile`、`Gemfile.lock` | Ruby 依赖 |
+| `package.json`、`package-lock.json` | 字体的 npm 包 |
+| `.gitattributes` | git 属性 |
 | `.githooks/` | git 钩子（`pre-push`） |
+| `scripts/check_data.rb` | 数据检查 |
+| `scripts/test_check_data.rb` | 数据检查的自测 |
+| `scripts/check_links.rb` | 站内链接检查 |
 | `scripts/ci-wsl.sh` | 在 WSL 里复现 CI 构建并对比 |
+| `scripts/stubs/typhoeus.rb` | 链接检查用的 `typhoeus` 替身 |
 | `.github/workflows/` | CI 和部署 |
 | `_config.yml` | Jekyll 配置 |
-| `LICENSE.md` | 原主题的 MIT 许可证。保留，但不发布到网站 |
+| `LICENSE.md` | 原模板作者的许可声明。保留，但不发布到网站 |
+
+`LICENSE.md` 不是 MIT 许可证。它是原模板作者 Xiaoying Riley 的声明：保留页脚的署名链接时可免费使用；不得单独转售、转授权或再分发模板。`_data/cv.yml` 的 `footer` 里有这个署名链接。删掉它，和这份声明冲突。
 
 ## 7. 致谢
 
-本站最初基于 [sharu725/online-cv](https://github.com/sharu725/online-cv)（MIT 许可证）。许可证全文见 `LICENSE.md`。样式和模板后来已重写。
+本站最初基于 Sharath Kumar 的 Jekyll 主题 [sharu725/online-cv](https://github.com/sharu725/online-cv)。该主题的原设计者是 Xiaoying Riley。主题的许可条件以 `LICENSE.md` 为准（见第 6 节）。样式和模板后来已重写。
