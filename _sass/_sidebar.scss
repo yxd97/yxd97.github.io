@@ -1,0 +1,85 @@
+@use "tokens" as *;
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.avatar {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 40px;
+  background: $navy-soft;
+  object-fit: cover;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name {
+  color: $white;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.tagline {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+
+  a,
+  .row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: $side-text;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  a:hover {
+    color: $white;
+  }
+
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  a:focus-visible {
+    outline-color: $side-text;
+  }
+}
+
+@media (max-width: $stack - 1px) {
+  .profile {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 24px;
+  }
+
+  .contact {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+}

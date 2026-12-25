@@ -1,0 +1,87 @@
+{%- comment -%}
+One section of cv.sections (already resolved). Layout by id: about ->
+paragraphs, publications -> papers, skills -> categories, any other id ->
+generic entries.
+{%- endcomment -%}
+{%- assign labels = cv.labels -%}
+<section class="section" id="{{ section.id | escape }}" aria-labelledby="{{ section.id | escape }}-title">
+<h2 id="{{ section.id | escape }}-title">{{ labels.sections[section.id] | default: section.id | escape }}</h2>
+{%- case section.id -%}
+
+{%- when "about" %}
+<div class="prose">
+{%- for para in section.paragraphs %}
+<p>{{ para | cv_rich }}</p>
+{%- endfor %}
+</div>
+
+{%- when "publications" %}
+<ol class="entries papers">
+{%- for pub in section.items %}
+<li class="paper">
+<h3 class="paper-title">{% if pub.link %}<a href="{{ pub.link | escape }}">{{ pub.title | escape }}</a>{% else %}{{ pub.title | escape }}{% endif %}</h3>
+{%- if pub.authors %}
+<p class="meta">{{ pub.authors | cv_authors: cv.self }}</p>
+{%- endif %}
+<p class="meta"><span class="venue">{{ pub.venue | escape }}{% if pub.date %}, {{ pub.date | cv_date: labels | escape }}{% endif %}</span>{% if pub.award %}<span class="sep" aria-hidden="true"> · </span><span class="award">{{ pub.award | escape }}</span>{% endif %}</p>
+</li>
+{%- endfor %}
+</ol>
+
+{%- when "skills" %}
+<dl class="skills">
+{%- for cat in section.items %}
+{%- if cat.note or cat.skills %}
+<div class="skill">
+{%- if cat.category %}
+<dt>{{ cat.category | escape }}</dt>
+{%- endif %}
+<dd>{% if cat.note %}{{ cat.note | escape }}{% else %}{{ cat.skills | join: ", " | escape }}{% endif %}</dd>
+</div>
+{%- endif %}
+{%- endfor %}
+</dl>
+
+{%- else %}
+<ul class="entries">
+{%- for item in section.items %}
+{%- comment -%}
+In experience the role (subtitle) leads and the organisation (title) moves
+to the secondary line, as in the reference page.
+{%- endcomment -%}
+{%- capture title_html -%}
+{%- if item.link %}<a href="{{ item.link | escape }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif -%}
+{%- endcapture -%}
+{%- assign meta = "" | split: "" -%}
+{%- if section.id == "experience" and item.subtitle -%}
+{%- capture head_html %}{{ item.subtitle | escape }}{% endcapture -%}
+{%- assign meta = meta | push: title_html -%}
+{%- else -%}
+{%- assign head_html = title_html -%}
+{%- if item.subtitle %}{% capture m %}{{ item.subtitle | escape }}{% endcapture %}{% assign meta = meta | push: m %}{% endif -%}
+{%- endif -%}
+{%- if item.location %}{% capture m %}{{ item.location | escape }}{% endcapture %}{% assign meta = meta | push: m %}{% endif -%}
+{%- if item.advisor %}{% capture m %}{{ labels.advisor | escape }}: {{ item.advisor | escape }}{% endcapture %}{% assign meta = meta | push: m %}{% endif -%}
+{%- if item.mentor %}{% capture m %}{{ labels.mentor | escape }}: {{ item.mentor | escape }}{% endcapture %}{% assign meta = meta | push: m %}{% endif %}
+<li class="entry">
+<div class="entry-head">
+<h3 class="entry-title">{{ head_html }}</h3>
+{%- if item.date %}
+<span class="date">{{ item.date | cv_date: labels | escape }}</span>
+{%- endif %}
+</div>
+{%- if meta.size > 0 %}
+<p class="meta">{{ meta | join: '<span class="sep" aria-hidden="true"> · </span>' }}</p>
+{%- endif %}
+{%- if item.bullets %}
+<ul class="bullets">
+{%- for b in item.bullets %}
+<li>{{ b | cv_rich }}</li>
+{%- endfor %}
+</ul>
+{%- endif %}
+</li>
+{%- endfor %}
+</ul>
+{%- endcase %}
+</section>
