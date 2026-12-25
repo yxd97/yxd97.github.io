@@ -3,4 +3,7 @@ _site/
 .sass-cache/
 .jekyll-metadata
 .jekyll-cache
-Gemfile.lock
+
+# Local gems
+.bundle/
+vendor/
