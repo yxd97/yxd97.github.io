@@ -1,12 +1,7 @@
 # Site content lives in _data/cv.yml; build commands are in the Rakefile.
 
 # Site Settings
-title: Yixiao Du
 url: "https://yxd97.github.io"
-
-#change it according to your repository name
-# disabling since we are using a custom domain
-#baseurl: '/online-cv'
 
 description: Yixiao Du's personal website
 
@@ -38,15 +33,3 @@ encoding: "utf-8"
 port: 4000
 host: 0.0.0.0
 safe: false
-
-# for github pages
-# lsi: false
-# safe: true
-# source: yxd97.github.io
-# incremental: false
-# highlighter: rouge
-# gist:
-#   noscript: false
-# kramdown:
-#   math_engine: mathjax
-#   syntax_highlighter: rouge

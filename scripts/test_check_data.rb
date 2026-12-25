@@ -122,6 +122,21 @@ expect("non-string scalar", problems { |d| sec(d, "awards")["items"][0]["subtitl
 expect("Date object", problems { |d| sec(d, "awards")["items"][0]["date"] = Date.new(2023, 4, 1) },
        "put it in quotes")
 
+expect("bullet written as mapping",
+       problems { |d| sec(d, "education")["items"][0]["bullets"] = [{ "GPA" => "3.91/4.00" }] },
+       "sections[#{index_of('education')}].items[0].bullets[0]: must be text")
+expect("bullets written as string",
+       problems { |d| sec(d, "education")["items"][0]["bullets"] = "GPA 3.91" },
+       "sections[#{index_of('education')}].items[0].bullets: must be a list")
+expect("paragraph written as mapping",
+       problems { |d| sec(d, "about")["paragraphs"] = [{ "Note" => "x" }] },
+       "sections[0].paragraphs[0]: must be text")
+expect("skills written as string",
+       problems { |d| sec(d, "skills")["items"][0]["skills"] = "Verilog, System Verilog" },
+       "sections[#{index_of('skills')}].items[0].skills: must be a list")
+expect("footer not text", problems { |d| d["footer"] = { "a" => "b" } },
+       "footer: must be text")
+
 require "tempfile"
 broken = Tempfile.new(["broken", ".yml"])
 broken.write("a: [unclosed\n")
