@@ -81,10 +81,15 @@
     }
   }
 
-  function show(url) {
+  // Swaps in the page at url, unless the address bar has moved on while it
+  // was being fetched (location is no longer at `at`): then the late page is
+  // dropped and the promise gives false.
+  function show(url, at) {
     return load(url).then(function (doc) {
+      if (location.pathname !== at) return false;
       swap(doc);
       shown = path(url);
+      return true;
     });
   }
 
@@ -97,8 +102,8 @@
     e.preventDefault();
     if (busy) return;
     busy = true;
-    show(url.href).then(function () {
-      history.pushState(null, "", url.href);
+    show(url.href, location.pathname).then(function (done) {
+      if (done) history.pushState(null, "", url.href);
       busy = false;
     }, function () {
       location.href = url.href;
@@ -115,7 +120,7 @@
 
   window.addEventListener("popstate", function () {
     if (location.pathname === shown) return; // e.g. only the #hash changed
-    show(location.href).catch(function () {
+    show(location.href, location.pathname).catch(function () {
       location.reload();
     });
   });
