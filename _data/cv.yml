@@ -1,0 +1,168 @@
+# 网站和 PDF 简历共用的数据文件。格式说明见 README 的「数据格式」一节。
+#
+# 速记：
+#   普通值                    两种语言共用
+#   {en: ..., zh: ...}        多语言；没写 zh 时中文页用 en
+#   only: web / only: pdf     整节、整条只在一边显示
+#   {only: pdf, value: ...}   某个字段只在一边显示
+#   日期                      2025-05；区间 [2025-05, 2025-08]；至今 [2020-08, present]
+
+# 论文作者里和这个名字完全相同的一项会自动加粗。
+self: Yixiao Du
+
+profile:
+  name: {en: Yixiao Du, zh: Yixiao Du 杜一枭}
+  avatar: yixiao.jpg
+  tagline: {only: web, value: Ph.D. candidate at Cornell University}
+  email: yd383@cornell.edu
+  phone: 607 262 1889
+  location: {only: web, value: {en: "Ithaca, NY, USA", zh: "美国，纽约州，伊萨卡 (Ithaca)"}}
+  github: yxd97
+  linkedin: yixiao-du
+  website: {only: pdf, value: "https://yxd97.github.io"}
+  address:
+    only: pdf
+    value:
+      - 471F Rhodes Hall, Cornell University
+      - 136 Hoy Rd., Ithaca, New York - 14850, United States
+
+labels:
+  sections:
+    about: About Me
+    education: {en: Education, zh: 教育背景}
+    experience: {en: Experiences, zh: 工作经历}
+    publications: {en: Publications, zh: 论文发表}
+    awards: {en: "Honors & Awards", zh: 荣誉奖项}
+    services: {en: Services, zh: 学术服务}
+    projects: Open-Source Projects
+    skills: {en: Skills, zh: 专业技能}
+  date: {en: "{month} {year}", zh: "{year}/{month}"}
+  months:
+    en: [Jan., Feb., Mar., Apr., May, Jun., Jul., Aug., Sep., Oct., Nov., Dec.]
+    zh: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+  present: {en: Present, zh: 至今}
+  advisor: {en: Advisor, zh: 导师}
+  mentor: Mentor
+  pdf_en: Resume PDF
+  pdf_zh: 中文简历
+  switch_lang: {en: 中文, zh: English}
+
+# 章节按这里的先后顺序显示，网站和 PDF 相同。
+sections:
+  - id: about
+    only: web
+    paragraphs:
+      - >-
+        Thanks for visiting my website!
+        I am an PhD candidate at Cornell ECE, working in Computer Systems Lab under the supervision of
+        [Prof. Zhiru Zhang](https://www.csl.cornell.edu/~zhiruz/index.html).
+        My current research focuses on designing flexible and efficient accelerators for sparse workloads
+        (e.g, sparse matrix multiply, graph analytics),
+        while I am also interested in high-level synthesis (HLS) and design automation.
+        I am familiar RTL and HLS design flows, and have rich experience in FPGA prototyping and testing.
+      - I have fufilled the requirements for an MS degree, and expect to get my Ph.D. degree in Summer 2026.
+
+  - id: education
+    items:
+      - title: {en: Cornell University, zh: 康奈尔大学 Cornell University}
+        subtitle:
+          en: MS/Ph.D. in Electrical and Computer Engineering
+          zh: 博士 (MS/PhD) 学位（在读）：Electrical and Computer Engineering
+        advisor: {only: pdf, value: Zhiru Zhang}
+        date: [2020-08, present]
+        location: {en: "Ithaca, United States", zh: "美国，纽约州，伊萨卡 (Ithaca)"}
+      - title:
+          en: University of Electronics Science and Technology of China
+          zh: 电子科技大学 University of Electronics Science and Technology of China
+        subtitle: {en: B.Eng. in Microelectronics Science and Engineering, zh: 学士学位：微电子科学与工程}
+        date: [2015-09, 2019-06]
+        location: {en: "Chengdu, China", zh: 中国，四川省，成都市}
+        bullets:
+          - "GPA: 3.91/4.00"
+
+  - id: experience
+    items:
+      - title: RapidStream Design Automation, Inc.
+        subtitle: Research Intern
+        mentor: {only: pdf, value: Licheng Guo}
+        date: [2025-05, 2025-08]
+        location: {en: Remote, zh: 远程工作}
+        bullets:
+          - en: Studied automated floorplanning and parallel implementation for dataflow architectures on FPGAs.
+            zh: 针对数据流（dataflow）架构在 FPGA 上的物理布局优化和并行布局布线进行可行性研究
+      - title: MangoBoost, Inc.
+        link: "https://www.mangoboost.io"
+        subtitle: Research Intern
+        mentor: {only: pdf, value: Eriko Nurvitadhi}
+        date: [2023-05, 2023-12]
+        location: {en: "Bellevue, WA", zh: "美国，华盛顿州，贝尔维尤 (Bellevue)"}
+        bullets:
+          - en: Built testing hardware in Verilog to characterize the high-bandwidth memory (HBM) system on AMD Alveo U55C FPGA.
+            zh: 在 AMD Alveo U55C FPGA 上使用 Verilog 搭建面向高带宽内存 (HBM) 系统的测试平台
+          - en: Explored functional simulation of HLS designs interfacing with NVMe.
+            zh: 初步实现了针对高层次综合 (HLS) 和 NVMe 接口协议的功能性验证
+
+  - id: publications
+    items:
+      - title: "Understanding the Potential of FPGA-Based Spatial Acceleration for Large Language Model Inference"
+        link: "https://doi.org/10.1145/3656177"
+        authors: [Hongzheng Chen, Jiahao Zhang, Yixiao Du, Shaojie Xiang, Zichao Yue, Niansong Zhang, Yaohui Cai, Zhiru Zhang]
+        venue: ACM Transactions on Reconfigurable Technology and Systems (TRETS)
+        date: 2024-03
+        award: Best Paper Award
+      - title: "High-Performance Sparse Linear Algebra on HBM-Equipped FPGAs Using HLS: A Case Study on SpMV"
+        link: "https://doi.org/10.1145/3490422.3502368"
+        authors: [Yixiao Du, Yuwei Hu, Zhongchun Zhou, Zhiru Zhang]
+        venue: International Symposium on Field-Programmanle Gate Arrays (FPGA)
+        date: 2022-02
+
+  - id: awards
+    items:
+      - title: ECE Outstanding Ph.D. Teaching Assistant Award
+        subtitle: Awarded by School of Electrical and Computer Engineering, Cornell University
+        date: 2023-04
+        bullets:
+          - en: Only one winner per year with a $3000 prize
+            zh: 每年仅一位获奖人。奖金 3000 美元。
+
+  - id: services
+    only: pdf
+    items:
+      - title: Reviewer
+        subtitle: {en: ACM Transactions of Reconfigurable Technology and Systems (TRETS), zh: ACM TRETS}
+      - title: Artifact Evaluator
+        subtitle: {en: International Symposium of Field-Programmable Gate Arrays (FPGA) 2023, zh: FPGA 2023}
+
+  - id: projects
+    only: web
+    items:
+      - title: HiSparse
+        link: "https://github.com/cornell-zhang/HiSparse"
+        subtitle: An SpMV accelerator in HLS for HBM-equipped FPGAs
+      - title: svpp
+        link: "https://github.com/yxd97/svpp"
+        subtitle: Mixing HLS and backend versions in Vitis
+
+  - id: skills
+    items:
+      - only: pdf
+        category: {en: "", zh: 专业知识}
+        note:
+          en: >-
+            Familiar with architectural and micro-architectural design, memory access optimization,
+            AXI on-chip system design, and optimization for timing closure. Understand AI/LLM inference
+            principles and common methods for graph/sparse processing.
+          zh: 熟悉架构/微架构设计与优化、内存访问优化、AXI 片上总线系统设计、时序收敛优化等设计技能。
+      - category: {en: Hardware Description Languages, zh: 硬件描述语言}
+        skills: [Verilog, System Verilog]
+        note:
+          only: pdf
+          value:
+            en: ""
+            zh: 能熟练使用 Verilog、System Verilog 针对 FPGA 进行 RTL 设计、建模、仿真、综合和优化。
+      - category: {en: CAD Tools, zh: 计算机辅助设计工具}
+        skills: [Vivado, Vitis HLS, Catapult HLS, Cadence Virtuoso]
+
+footer: >-
+  Adopted from a [Jekyll theme from Sharath Kumar](https://github.com/sharu725/online-cv),
+  which is oringinally designed by [Xiaoying Riley](https://themes.3rdwavemedia.com/).
