@@ -1,0 +1,6 @@
+# Tool versions for the Linux build (scripts/ci-wsl.sh installs these with mise).
+# The GitHub workflow reads the same two versions from here.
+# Ruby comes from .ruby-version.
+[tools]
+node = "22.17.0"
+typst = "0.15.1"
