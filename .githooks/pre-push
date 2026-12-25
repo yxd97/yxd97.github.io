@@ -1,0 +1,17 @@
+#!/bin/sh
+# Runs before every `git push`. A failing check blocks the push.
+# Enabled by `rake setup` (git config core.hooksPath .githooks).
+# Skip it once with `git push --no-verify`.
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! command -v bundle > /dev/null 2>&1; then
+  echo "pre-push: bundle not found. Install Ruby (see README), then run 'rake setup'." >&2
+  exit 1
+fi
+
+echo "pre-push: running 'bundle exec rake check' (the push is blocked if it fails)"
+bundle exec rake check || {
+  echo "pre-push: check failed; push blocked." >&2
+  exit 1
+}
