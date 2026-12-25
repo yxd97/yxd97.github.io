@@ -1,0 +1,11 @@
+{
+  "name": "yxd97-github-io",
+  "private": true,
+  "description": "Build-time assets (web fonts, icons) for the site. Installed by `rake setup`.",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@fontsource/inter": "6.0.0",
+    "@fontsource/noto-sans-sc": "6.0.0",
+    "@phosphor-icons/core": "2.1.1"
+  }
+}
