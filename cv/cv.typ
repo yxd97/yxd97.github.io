@@ -176,14 +176,16 @@
   let note = c.at("note", default: none)
   let skills = c.at("skills", default: ())
   let content = if has(note) { note } else { skills.join(", ") }
-  block(above: 0.5em, below: 0.5em, grid(
-    columns: (indent, 1fr),
-    text(size: 0.9em, baseline: -0.05em)[•],
-    {
-      if has(cat) { strong(cat + ":") + [ ] }
-      content
-    },
-  ))
+  if has(content) {
+    block(above: 0.5em, below: 0.5em, grid(
+      columns: (indent, 1fr),
+      text(size: 0.9em, baseline: -0.05em)[•],
+      {
+        if has(cat) { strong(cat + ":") + [ ] }
+        content
+      },
+    ))
+  }
 }
 
 // ---------------------------------------------------------------- 章节标题
@@ -225,7 +227,7 @@
   if has(p.at("tagline", default: none)) { linebreak(); emph(p.tagline) }
   v(0.2em)
   let l1 = ()
-  if has(p.at("phone", default: none)) { l1.push(link("tel:" + p.phone.replace(" ", ""), p.phone)) }
+  if has(p.at("phone", default: none)) { l1.push(link("tel:" + p.phone.replace(regex("[^+0-9]"), ""), p.phone)) }
   if has(p.at("email", default: none)) { l1.push(link("mailto:" + p.email, p.email)) }
   if l1.len() > 0 { l1.join(sep); linebreak() }
   let l2 = ()
