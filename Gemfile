@@ -1,10 +1,8 @@
 source "https://rubygems.org"
 
-# gem "rails"
-# gem "jekyll"
-gem "github-pages", "~> 232", group: :jekyll_plugins
-gem 'webrick'
+gem "jekyll", "~> 4.4"
+gem "webrick", "~> 1.9" # needed by `jekyll serve` on Ruby >= 3.0
+gem "bigdecimal" # Liquid 4 requires it; no longer a default gem since Ruby 3.4
 
-# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-# gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
-
+# Windows has no zoneinfo database
+gem "tzinfo-data", platforms: [:windows, :jruby]
