@@ -1,0 +1,15 @@
+// Design tokens from .claude/skills/ui-design (colours, type, breakpoints).
+
+$white: #FFFFFF;
+$navy: #24466B;        // sidebar, section titles, links
+$navy-soft: #345A82;   // avatar background
+$side-text: #E3EAF2;   // text on the sidebar
+$text: #252B33;
+$muted: #5A6371;
+
+$font: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+
+// Sidebar and content side by side from $wide; narrower sidebar between
+// $stack and $wide; below $stack the sidebar sits on top.
+$wide: 1200px;
+$stack: 960px;
