@@ -37,19 +37,19 @@
 <li><a href="https://linkedin.com/in/{{ p.linkedin | escape }}" aria-label="LinkedIn: {{ p.linkedin | escape }}">{% include icon.html name="linkedin-logo" %}<span>{{ p.linkedin | escape }}</span></a></li>
 {%- endif %}
 {%- capture link_en -%}
-<li><a href="{{ pdf_en }}" hreflang="en" type="application/pdf">{% include icon.html name="file-text" %}<span>{{ cv.labels.pdf_en | escape }}</span></a></li>
+<li><a href="{{ pdf_en }}" hreflang="en" type="application/pdf">{% include icon.html name="file-text" %}<span lang="en">{{ cv.labels.pdf_en | escape }}</span></a></li>
 {%- endcapture -%}
 {%- capture link_zh -%}
-<li><a href="{{ pdf_zh }}" hreflang="zh-CN" type="application/pdf">{% include icon.html name="file-text" %}<span>{{ cv.labels.pdf_zh | escape }}</span></a></li>
+<li><a href="{{ pdf_zh }}" hreflang="zh-CN" type="application/pdf">{% include icon.html name="file-text" %}<span lang="zh-CN">{{ cv.labels.pdf_zh | escape }}</span></a></li>
 {%- endcapture -%}
 {%- if page.lang == "zh" %}
 {{ link_zh }}
 {{ link_en }}
-<li><a href="{{ '/' | relative_url }}" hreflang="en" data-lang-switch>{% include icon.html name="translate" %}<span>{{ cv.labels.switch_lang | escape }}</span></a></li>
+<li><a href="{{ '/' | relative_url }}" hreflang="en" data-lang-switch>{% include icon.html name="translate" %}<span lang="en">{{ cv.labels.switch_lang | escape }}</span></a></li>
 {%- else %}
 {{ link_en }}
 {{ link_zh }}
-<li><a href="{{ '/zh/' | relative_url }}" hreflang="zh-CN" data-lang-switch>{% include icon.html name="translate" %}<span>{{ cv.labels.switch_lang | escape }}</span></a></li>
+<li><a href="{{ '/zh/' | relative_url }}" hreflang="zh-CN" data-lang-switch>{% include icon.html name="translate" %}<span lang="zh-CN">{{ cv.labels.switch_lang | escape }}</span></a></li>
 {%- endif %}
 </ul>
 </div>
