@@ -1,90 +1,388 @@
-<a href="https://jekyll-themes.com">
-<img src="https://img.shields.io/badge/featured%20on-JT-red.svg" height="20" alt="Jekyll Themes Shield" >
-</a>
+# yxd97.github.io
 
-# Orbit
-> This theme is designed by Xiaoying Riley at [3rd Wave Media](http://themes.3rdwavemedia.com/).
-> Visit [her website](http://themes.3rdwavemedia.com/) for more themes.
+个人网站和简历。网址：<https://yxd97.github.io>。
 
-I have made this into a Jekyll Theme. Checkout the live demo [here](https://online-cv.webjeda.com).
+- 英文页：`/`。中文页：`/zh/`。切换语言时页面不刷新。
+- 两份 PDF 简历（英文、中文）在构建时从同一份数据生成。
+- 日常维护只改一个文件：`_data/cv.yml`。
 
-<table>
-  <tr>
-    <th>Desktop</th>
-    <th>Mobile</th>
-  </tr>
-  <tr>
-    <td>
-        <img src="https://online-cv.webjeda.com/assets/images/desktop.png?raw=true" width="600"/>
-    </td>
-    <td>
-        <img src="https://online-cv.webjeda.com/assets/images/mobile.png?raw=true" width="250"/>
-    </td>
-  </tr>
-</table>
+## 1. 改内容
 
-## Installation
+1. 编辑 `_data/cv.yml`。
+2. 运行 `rake serve`，在浏览器打开 <http://localhost:4000> 预览。
+3. 提交，推送，合并到 `master`。合并后网站自动更新。
 
-* [Fork](https://github.com/sharu725/online-cv/fork) the repository;
-* Go to settings and set master branch as Github Pages source;
-* Your new site should be ready at `https://<username>.github.io/online-cv/`;
-* Printable version of the site can be found at `https://<username>.github.io/online-cv/print`. Use a third party link https://pdflayer.com/, https://www.web2pdfconvert.com/ etc to get the printable PDF.
+不要手改 `assets/cv.pdf` 和 `assets/CV__zh_cn_.pdf`。它们由构建生成，不提交进仓库。
 
-Change all the details from one place: `_data/data.yml`.
+## 2. 数据格式
 
-### To preview/edit locally with docker
+网站和 PDF 都从 `_data/cv.yml` 生成。文件有 5 块：
 
-```sh
-docker-compose up
+```yaml
+self: Yixiao Du        # 论文作者里要加粗的名字
+profile:  ...          # 姓名、头像、联系方式（网站侧栏 / PDF 抬头）
+labels:   ...          # 界面文字：章节标题、「至今」、月份……
+sections: ...          # 各章节，按显示顺序排列
+footer:   ...          # 网站页脚
 ```
 
-*docker-compose.yml* file is used to create a container that is reachable under <http://localhost:4000>.
-Changes *_data/data.yml* will be visible after a while.
+### 2.1 中英文怎么写
 
-### Local machine
+任何文字都可以写成一个值（两种语言共用），也可以写成 `{en: …, zh: …}`（分开写）。
 
-* Get the repo into your machine 
+不用翻译的，只写一次：
 
-```bash
-git clone https://github.com/sharu725/online-cv.git
+```yaml
+title: ECE Outstanding Ph.D. Teaching Assistant Award
+venue: ACM Transactions on Reconfigurable Technology and Systems (TRETS)
 ```
 
-* Install required ruby gems
+要翻译的，写成 `en` 和 `zh`：
 
-```bash
-bundle install
+```yaml
+location: {en: "Bellevue, WA", zh: "美国，华盛顿州，贝尔维尤 (Bellevue)"}
 ```
 
-* Serve the site locally
+长句子分两行写，更好对照：
 
-```bash
-bundle exec jekyll serve
+```yaml
+bullets:
+  - en: Explored functional simulation of HLS designs interfacing with NVMe.
+    zh: 初步实现了针对高层次综合 (HLS) 和 NVMe 接口协议的功能性验证
 ```
 
-* Navigate to `http://localhost:4000`
+规则：
 
+- 只写了 `en`、没写 `zh`：中文页和中文 PDF 显示英文。
+- 某种语言下不想显示：把那种语言写成空字符串 `""`。
 
-## Skins
+  ```yaml
+  category: {en: "", zh: 专业知识}   # 英文版不显示类别名
+  ```
 
-There are 6 color schemes available:
+- `en` 必须写。只写 `zh` 会被构建检查报错。
+- 列表也可以整体分语言写，例如 `labels.months`。
 
-| Blue | Turquoise | Green |
-|---------|---------|---------|
-| <img src="https://online-cv.webjeda.com/assets/images/blue.jpg" width="300"/> | <img src="https://online-cv.webjeda.com/assets/images/turquoise.jpg" width="300"/> | <img src="https://online-cv.webjeda.com/assets/images/green.jpg" width="300"/> |
+### 2.2 只在网站显示 / 只在 PDF 显示
 
-| Berry | Orange | Ceramic |
-|---------|---------|---------|
-| <img src="https://online-cv.webjeda.com/assets/images/berry.jpg" width="300"/> | <img src="https://online-cv.webjeda.com/assets/images/orange.jpg" width="300"/> | <img src="https://online-cv.webjeda.com/assets/images/ceramic.jpg" width="300"/> |
+默认两边都显示。要只在一边显示，加 `only: web` 或 `only: pdf`。可以加在 3 个地方。
 
-## Credits
+整个章节：
 
-Thanks to [Nelson Estevão](https://github.com/nelsonmestevao) for all the [contributions](https://github.com/sharu725/online-cv/commits?author=nelsonmestevao).
+```yaml
+- id: services
+  only: pdf          # Services 只上 PDF
+  items: ...
+```
 
-Thanks to [t-h-e(sfrost)](https://github.com/t-h-e) for all the [contributions](https://github.com/sharu725/online-cv/commits?author=t-h-e).
+一条条目：
 
-Check out for more themes: [**Jekyll Themes**](http://jekyll-themes.com).
+```yaml
+- only: pdf          # 这一条技能只上 PDF
+  category: {en: "", zh: 专业知识}
+  note: ...
+```
 
-## Star History
+一个字段：把值包进 `{only: …, value: …}`。
 
-[![Star History Chart](https://api.star-history.com/svg?repos=sharu725/online-cv&type=Date)](https://star-history.com/#sharu725/online-cv&Date)
+```yaml
+advisor: {only: pdf, value: Zhiru Zhang}
+tagline: {only: web, value: Ph.D. candidate at Cornell University}
+```
 
+`value` 里面照样可以分中英文：
+
+```yaml
+location: {only: web, value: {en: "Ithaca, NY, USA", zh: "美国，纽约州，伊萨卡 (Ithaca)"}}
+```
+
+列表里的某一项也可以这样包，例如某条要点只上 PDF：
+
+```yaml
+bullets:
+  - "GPA: 4.04/4.25"
+  - {only: pdf, value: "Transferred to MS/Ph.D. program in Aug. 2020"}
+```
+
+头像和页脚只有网站用。PDF 不显示它们，不用标。
+
+### 2.3 日期
+
+- 写成 `年-月`，月份两位：`2023-04`。
+- 一段时间写成两个日期：`[2025-05, 2025-08]`。
+- 到现在还没结束：`[2020-08, present]`。
+- 不要写成 `2025-05-01`。YAML 会把它当成日期对象，构建检查会报错。
+
+```yaml
+date: 2023-04                 # 获奖、论文：一个日期
+date: [2025-05, 2025-08]      # 经历：一段时间
+date: [2020-08, present]      # 在读 / 在职
+```
+
+显示的样子由 `labels` 决定：
+
+- 英文：`May 2025 – Aug. 2025`、`Aug. 2020 – Present`
+- 中文：`2025/5 – 2025/8`、`2020/8 – 至今`
+
+### 2.4 加粗、斜体、链接
+
+只有 3 种字段支持格式：`bullets`（经历等的要点）、`paragraphs`（About Me 的段落）、`footer`。可用的写法有 3 种：
+
+| 写法 | 效果 |
+|---|---|
+| `**重要**` | **加粗** |
+| `*书名*` | *斜体* |
+| `[Prof. Zhiru Zhang](https://www.csl.cornell.edu/~zhiruz/index.html)` | 链接 |
+
+- 不支持 HTML（如 `<a href=…>`）、标题、列表、换行。写了会原样显示。
+- 其他字段（标题、作者、地点……）都是纯文字。写 `*` 就显示 `*`。
+- 要点要分条：每条写成 `bullets:` 下的一项。不要在一段里用 `-` 分行。
+
+### 2.5 各块的字段
+
+#### `self`
+
+论文作者列表里，和这个名字完全一样的一项自动加粗。数据里不要手写 `**`。
+
+```yaml
+self: Yixiao Du
+```
+
+#### `profile`（侧栏和 PDF 抬头）
+
+| 字段 | 必填 | 例子 | 说明 |
+|---|---|---|---|
+| `name` | 是 | `{en: Yixiao Du, zh: Yixiao Du 杜一枭}` | 姓名 |
+| `avatar` | | `yixiao.jpg` | 头像，文件放在 `assets/images/`。只有网站用 |
+| `tagline` | | `Ph.D. candidate at Cornell University` | 一句话身份 |
+| `email` | | | 邮箱 |
+| `phone` | | | 电话 |
+| `location` | | `{en: "Ithaca, NY, USA", zh: …}` | 所在地，纯文字 |
+| `github` | | `yxd97` | 只写用户名 |
+| `linkedin` | | `yixiao-du` | 只写 `linkedin.com/in/` 后面那段 |
+| `website` | | `"https://yxd97.github.io"` | 个人主页 |
+| `address` | | 两行的列表 | 通信地址，每行一项 |
+
+#### `labels`（界面文字）
+
+```yaml
+labels:
+  sections:                    # 章节标题，每个章节的 id 都要有一条
+    education: {en: Education, zh: 教育背景}
+    projects: Open-Source Projects
+  date: {en: "{month} {year}", zh: "{year}/{month}"}   # 日期的样子
+  months:                      # 12 个月的写法
+    en: [Jan., Feb., Mar., Apr., May, Jun., Jul., Aug., Sep., Oct., Nov., Dec.]
+    zh: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+  present: {en: Present, zh: 至今}
+  advisor: {en: Advisor, zh: 导师}   # 显示成「导师: Zhiru Zhang」
+  mentor: Mentor
+  pdf_en: Resume PDF                # 网站上英文 PDF 的链接文字
+  pdf_zh: 中文简历                  # 网站上中文 PDF 的链接文字
+  switch_lang: {en: 中文, zh: English}   # 语言切换按钮：英文页显示「中文」
+```
+
+#### `sections`（章节）
+
+`sections` 是一个列表。列表的顺序就是显示的顺序，网站和 PDF 相同。每个章节有一个 `id`，标题从 `labels.sections` 里按 `id` 取。
+
+| `id` | 内容 | 排版 |
+|---|---|---|
+| `about` | About Me | 段落 `paragraphs` |
+| `education` | 教育背景 | 通用条目 |
+| `experience` | 工作经历 | 通用条目 |
+| `publications` | 论文 | 论文条目 |
+| `awards` | 荣誉奖项 | 通用条目 |
+| `services` | 学术服务 | 通用条目 |
+| `projects` | 开源项目 | 通用条目 |
+| `skills` | 技能 | 技能类别 |
+
+新加一种章节（例如 `teaching`）：起一个新 `id`，在 `labels.sections` 里加标题，条目按「通用条目」写。不用改模板。
+
+About Me：
+
+```yaml
+- id: about
+  only: web
+  paragraphs:
+    - 第一段……[Prof. Zhiru Zhang](https://…)……
+    - 第二段……
+```
+
+通用条目（教育、经历、奖项、服务、项目，以及新加的章节）：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `title` | 是 | 学校、公司、奖项、项目名 |
+| `subtitle` | | 学位、职位、颁奖单位、项目简介 |
+| `link` | | 网址。有的话，`title` 变成链接 |
+| `date` | | 见 2.3 |
+| `location` | | 地点 |
+| `advisor` | | 导师名字 |
+| `mentor` | | 实习导师名字 |
+| `bullets` | | 要点列表，每条一项 |
+
+```yaml
+- title: MangoBoost, Inc.
+  link: "https://www.mangoboost.io"
+  subtitle: Research Intern
+  mentor: {only: pdf, value: Eriko Nurvitadhi}
+  date: [2023-05, 2023-12]
+  location: {en: "Bellevue, WA", zh: "美国，华盛顿州，贝尔维尤 (Bellevue)"}
+  bullets:
+    - en: Explored functional simulation of HLS designs interfacing with NVMe.
+      zh: 初步实现了针对高层次综合 (HLS) 和 NVMe 接口协议的功能性验证
+```
+
+论文：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `title` | 是 | 论文标题 |
+| `authors` | 是 | 作者列表，每人一项 |
+| `venue` | 是 | 期刊或会议 |
+| `date` | 是 | 发表年月，一个日期 |
+| `link` | | DOI 等网址 |
+| `award` | | 奖项，如 `Best Paper Award` |
+
+```yaml
+- title: "High-Performance Sparse Linear Algebra on HBM-Equipped FPGAs Using HLS: A Case Study on SpMV"
+  link: "https://doi.org/10.1145/3490422.3502368"
+  authors: [Yixiao Du, Yuwei Hu, Zhongchun Zhou, Zhiru Zhang]
+  venue: International Symposium on Field-Programmanle Gate Arrays (FPGA)
+  date: 2022-02
+```
+
+技能类别：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `category` | 是 | 类别名。可以是 `""`（不显示类别名） |
+| `skills` | 和 `note` 至少有一个 | 技能列表 |
+| `note` | | 一段说明文字。有内容时显示它，不显示 `skills` 列表 |
+
+```yaml
+- category: {en: Hardware Description Languages, zh: 硬件描述语言}
+  skills: [Verilog, System Verilog]
+  note: {only: pdf, value: {en: "", zh: 能熟练使用 Verilog、System Verilog 针对 FPGA 进行 RTL 设计……}}
+```
+
+效果：网站两种语言和英文 PDF 显示「类别: Verilog, System Verilog」。中文 PDF 显示「硬件描述语言: 能熟练使用……」。
+
+#### `footer`
+
+网站页脚的一句话，可以有链接。
+
+### 2.6 常做的事
+
+- 加一条经历：在 `experience` 的 `items` 最前面复制一条，改各字段。
+- 加一篇论文：在 `publications` 的 `items` 里加一条。`authors` 里照常写自己的名字，会自动加粗。
+- 只翻译一部分：只给要翻译的字段写 `{en, zh}`，其他字段不动。
+- 调整章节顺序：在 `sections` 里把整个章节剪切到别的位置。
+- 某条内容先不上网站：在条目里加 `only: pdf`。
+
+### 2.7 YAML 容易出错的地方
+
+- 值里有 `: `（冒号加空格）、以 `[` `{` `*` `&` `!` `#` 开头、或含 `#` 时，加引号：`"GPA: 3.91/4.00"`、`"Honors & Awards"`。
+- `{…}` 写法里，值有英文逗号时加引号：`{en: "Ithaca, NY, USA"}`。
+- `yes`、`no`、`on`、`off`、`true`、纯数字要当文字用时，加引号：`"10"`。
+- 网址加引号：`"https://…"`。
+- 长句可以用 `>-` 折成多行写，换行变成空格：
+
+  ```yaml
+  - >-
+    Thanks for visiting my website!
+    I am an PhD candidate at Cornell ECE, ...
+  ```
+
+- 缩进只用空格。
+
+构建时的数据检查会报出错误的位置，例如 `sections[2].items[0].title`。
+
+## 3. 本机环境
+
+必需软件（版本待核对）：
+
+| 软件 | 用途 | 本机版本 |
+|---|---|---|
+| Ruby | Jekyll | 3.4（Windows 用 RubyInstaller；版本见 `.ruby-version`） |
+| Node.js | 取网站字体和图标（`npm`） | 22 |
+| Typst | 生成 PDF | 0.15.1 |
+| 字体 TeX Gyre Pagella | 英文 PDF 的字体 | |
+| 字体 Noto Serif CJK SC | 中文 PDF 的字体 | |
+| 可选：WSL | 在 Linux 上构建并和 Windows 的结果对比 | |
+
+WSL 里需要的软件包：`fonts-texgyre`、`fonts-noto-cjk`、`poppler-utils`（待核对）。node 和 typst 在 WSL 里的安装方式见 `scripts/ci-wsl.sh`（待核对）。
+
+首次使用：
+
+```
+git clone https://github.com/yxd97/yxd97.github.io
+cd yxd97.github.io
+gem install bundler
+rake setup
+```
+
+`rake setup` 做 3 件事（待核对）：
+
+1. 把 git 钩子目录设为 `.githooks`（`git config core.hooksPath .githooks`）。
+2. 运行 `npm ci`。
+3. 运行 `bundle install`。
+
+## 4. 日常命令
+
+| 命令 | 作用 |
+|---|---|
+| `rake serve` | 生成字体和 PDF，启动本地预览（<http://localhost:4000>，改文件后自动刷新） |
+| `rake check` | 构建，检查数据，检查站内链接，在 WSL 里再构建一次并对比 |
+| `rake build` | 生成字体、PDF，再构建网站到 `_site/` |
+| `rake pdf` | 只生成两份 PDF |
+| `rake fonts` | 只从 npm 包复制网站字体到 `assets/fonts/` |
+| `rake setup` | 首次设置，见第 3 节 |
+
+命令的确切行为待核对。
+
+推送前自动检查：`git push` 会触发 `.githooks/pre-push`，它运行 `rake check`。检查失败时，推送被拒绝。先修复错误，再推送。
+
+`rake check` 的 WSL 对比需要 WSL。如果没有 WSL，这一步无法运行（待核对）。
+
+不提交这些生成的文件：`assets/fonts/`、`assets/cv.pdf`、`assets/CV__zh_cn_.pdf`、`_site/`、`node_modules/`。
+
+## 5. 部署流程
+
+1. 在分支上改内容，推送，在 GitHub 开 PR 到 `master`。
+2. PR 的 CI（GitHub Actions，`.github/workflows/jekyll.yml`）只构建，不部署。构建结果可以在运行页面下载（产物名 `github-pages`）。
+3. 检查通过后，合并 PR。
+4. 合并到 `master` 后，Actions 自动构建并部署到 GitHub Pages。
+
+CI 也会安装 Typst 和 PDF 字体（待核对）。
+
+## 6. 文件夹一览
+
+目录以设计为准，部分待核对。
+
+| 路径 | 内容 |
+|---|---|
+| `_data/cv.yml` | 全部内容。日常只改这个文件 |
+| `cv/cv.typ` | PDF 的 Typst 模板（待核对） |
+| `_plugins/` | Jekyll 插件：多语言过滤器、`only` 过滤、数据检查（待核对） |
+| `_layouts/` | 页面布局 |
+| `_includes/` | 页面片段（侧栏、章节、图标、统计脚本等）（待核对） |
+| `_sass/` | 样式源文件 |
+| `assets/css/` | 样式入口 |
+| `assets/js/` | 无刷新切换语言的脚本 |
+| `assets/images/` | 头像 `yixiao.jpg` |
+| `assets/fonts/` | 网站字体。`rake fonts` 生成，不提交 |
+| `assets/cv.pdf`、`assets/CV__zh_cn_.pdf` | 英文、中文 PDF。`rake pdf` 生成，不提交 |
+| `index.html`、`zh/index.html` | 英文页（`/`）和中文页（`/zh/`） |
+| `Rakefile` | 上面的 `rake` 命令 |
+| `package.json` | 字体和图标的 npm 包 |
+| `.githooks/` | git 钩子（`pre-push`） |
+| `scripts/ci-wsl.sh` | 在 WSL 里复现 CI 构建并对比 |
+| `.github/workflows/` | CI 和部署 |
+| `_config.yml` | Jekyll 配置 |
+| `LICENSE.md` | 原主题的 MIT 许可证。保留，但不发布到网站 |
+
+## 7. 致谢
+
+本站最初基于 [sharu725/online-cv](https://github.com/sharu725/online-cv)（MIT 许可证）。许可证全文见 `LICENSE.md`。样式和模板后来已重写。
