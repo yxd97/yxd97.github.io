@@ -19,3 +19,6 @@ assets/CV__zh_cn_.pdf
 # Planning notes and agent settings (kept out of git on purpose)
 .claude/
 docs/
+
+# temporary work files
+scratch

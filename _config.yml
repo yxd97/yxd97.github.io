@@ -18,6 +18,7 @@ sass:
 exclude:
   - scripts/
   - docs/
+  - scratch/
   - cv/
   - node_modules/
   - Rakefile

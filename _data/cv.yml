@@ -11,9 +11,9 @@
 self: Yixiao Du
 
 profile:
-  name: {en: Yixiao Du, zh: Yixiao Du 杜一枭}
+  name: {en: Yixiao Du, zh: 杜一枭}
   avatar: yixiao.jpg
-  tagline: {only: web, value: Ph.D. candidate at Cornell University}
+  tagline: {only: web, value: Ph.D. in Electrical and Computer Engineering}
   email: yd383@cornell.edu
   phone: "(+1) 607-262-1889"
   location: {only: web, value: {en: "Ithaca, NY, USA", zh: "美国，纽约州，伊萨卡 (Ithaca)"}}
@@ -28,13 +28,13 @@ profile:
 
 labels:
   sections:
-    about: About Me
+    about: {en: About Me, zh: 关于我}
     education: {en: Education, zh: 教育背景}
     experience: {en: Work Experience, zh: 工作经历}
     publications: {en: Publications, zh: 论文发表}
     awards: {en: Honors and Awards, zh: 荣誉奖项}
     services: {en: Services, zh: 学术服务}
-    projects: Open-Source Projects
+    projects: {en: Open-Source Projects, zh: 开源项目}
     skills: {en: Skills, zh: 专业技能}
   date: {en: "{month} {year}", zh: "{year}/{month}"}
   months:
@@ -51,25 +51,35 @@ labels:
 sections:
   - id: about
     only: web
+    # 中文不要折行：>- 和普通多行写法都会把换行变成空格。
     paragraphs:
-      - >-
-        Thanks for visiting my website!
-        I am an PhD candidate at Cornell ECE, working in Computer Systems Lab under the supervision of
-        [Prof. Zhiru Zhang](https://www.csl.cornell.edu/~zhiruz/index.html).
-        My current research focuses on designing flexible and efficient accelerators for sparse workloads
-        (e.g, sparse matrix multiply, graph analytics),
-        while I am also interested in high-level synthesis (HLS) and design automation.
-        I am familiar RTL and HLS design flows, and have rich experience in FPGA prototyping and testing.
-      - I have fufilled the requirements for an MS degree, and expect to get my Ph.D. degree in Summer 2026.
+      - en: >-
+          I received my Bachelor's degree in Microelectronics Science and Engineering
+          from the University of Electronic Science and Technology of China (UESTC), Chengdu, China, in 2019.
+          Later that year, I joined the Master of Engineering program of the School of Electrical and Computer Engineering
+          at Cornell University.
+          One year later, I transferred to the M.S./Ph.D. program,
+          studying under the supervision of [Prof. Zhiru Zhang](https://www.csl.cornell.edu/~zhiruz/index.html)
+          at the Computer Systems Laboratory.
+          I passed my Ph.D. candidacy exam in November 2024 and received a Master of Science degree in Electrical and Computer Engineering.
+          I have fulfilled all the requirements for my Ph.D. degree and will receive it on Dec. 31, 2026.
+        zh: "我于 2019 年在电子科技大学（UESTC，中国成都）获得微电子科学与工程学士学位，同年进入康奈尔大学电子与计算机工程学院的工程硕士（Master of Engineering）项目。一年后，我转入硕/博士（M.S./Ph.D.）项目，在计算机系统实验室（Computer Systems Laboratory）师从 [Zhiru Zhang 教授](https://www.csl.cornell.edu/~zhiruz/index.html)。2024 年 11 月，我通过了博士资格考试（candidacy exam），并获得电子与计算机工程理学硕士学位。我已完成博士学位的全部要求，将于 2026 年 12 月 31 日正式获得学位。"
+      - en: >-
+          During my graduate research, I have worked on a variety of studies,
+          covering architecture design, high-level synthesis, and system optimizations,
+          with a focus on designing dataflow architectures for memory-bound workloads.
+          I interned at MangoBoost in the summer and fall of 2023
+          and at RapidStream Design Automation in the summer of 2025.
+        zh: "在研究生阶段，我参与了多项研究，涵盖架构设计、高层次综合和系统优化，重点是为访存受限（memory-bound）的负载设计数据流架构。我曾于 2023 年夏季和秋季在 MangoBoost 实习，2025 年夏季在 RapidStream Design Automation 实习。"
 
   - id: education
     items:
       - title: {en: Cornell University, zh: 康奈尔大学 Cornell University}
         subtitle:
           en: MS/Ph.D. in Electrical and Computer Engineering
-          zh: 博士 (MS/PhD) 学位（在读）：Electrical and Computer Engineering
+          zh: 博士 (MS/PhD) 学位：Electrical and Computer Engineering
         advisor: {only: pdf, value: Zhiru Zhang}
-        date: [2020-08, present]
+        date: [2020-08, 2026-12]
         location: {only: pdf, value: {en: "Ithaca, United States", zh: "美国，纽约州，伊萨卡 (Ithaca)"}}
       - title: {en: Cornell University, zh: 康奈尔大学 Cornell University}
         subtitle:
@@ -120,7 +130,7 @@ sections:
         venue: IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD)
         date: 2024-11
       - title: Rapid GPU-Based Pangenome Graph Layout
-        link: "https://doi.org/10.48550/arXiv.2409.00876"
+        link: "https://doi.org/10.1109/SC41406.2024.00035"
         authors: [Jiajie Li, Jan-Niklas Schmelzle, Yixiao Du, Simon Heumos, Andrea Guarracino, Giulia Guidi, Pjotr Prins, Erik Garrison, Zhiru Zhang]
         venue: International Conference for High Performance Computing, Networking, Storage, and Analysis (SC)
         date: 2024-11
@@ -171,44 +181,42 @@ sections:
         link: "https://github.com/yxd97/svpp"
         subtitle: Mixing HLS and backend versions in Vitis
 
-  # 中英文 PDF 的技能分条不同（中文多一条「其他」），所以技能列表按语言整体分开写。
-  # 改技能时，en 和 zh 两个列表都要改。
   - id: skills
     items:
-      en:
-        - only: pdf
-          category: ""
-          note: >-
+      - only: pdf
+        category: {en: "", zh: 专业知识}
+        note:
+          en: >-
             Familiar with architectural and micro-architectural design, memory access optimization,
-            AXI on-chip system design, and optimization for timing closure. Understand AI/LLM inference
-            principles and common methods for graph/sparse processing.
-        - category: Hardware Description Languages
-          skills: [Verilog, System Verilog]
-        - category: Programming Languages
-          skills: [C/C++, Python]
-        - category: CAD Tools
-          skills: [Vivado, Vitis HLS, Catapult HLS, Cadence Virtuoso]
-      zh:
-        - only: pdf
-          category: 专业知识
-          note: 熟悉架构/微架构设计与优化、内存访问优化、AXI 片上总线系统设计、时序收敛优化等设计技能。
-        - category: 硬件描述语言
-          skills: [Verilog, System Verilog]
-          note: {only: pdf, value: 能熟练使用 Verilog、System Verilog 针对 FPGA 进行 RTL 设计、建模、仿真、综合和优化。}
-        - category: 编程语言
-          skills: [C/C++, Python]
-          note:
-            only: pdf
-            value: 掌握基本的 C/C++、Python 编程技能，能够实现软硬件协同设计、架构级建模与性能分析、自动化设计空间探索等任务。
-        - category: 计算机辅助设计工具
-          skills: [Vivado, Vitis HLS, Catapult HLS, Cadence Virtuoso]
-          note:
-            only: pdf
-            value: 掌握 Vivado、Vitis HLS、等面向 FPGA 的设计工具，以及 Catapult HLS、Cadence Virtuoso 等面向 ASIC/VLSI 的设计工具。熟悉 tcl 脚本。
-        - only: pdf
-          category: 其他
-          note: 了解 AI/大模型推理工作原理以及图处理/稀疏矩阵处理常用方法。
+            AXI on-chip system design, and optimization for timing closure.
+          zh: 熟悉架构/微架构设计与优化、内存访问优化、AXI 片上总线系统设计、时序收敛优化等设计技能。
+      - category: {en: Hardware Description Languages, zh: 硬件描述语言}
+        skills: [Verilog, System Verilog]
+        note:
+          only: pdf
+          value: {en: "", zh: 能熟练使用 Verilog、System Verilog 针对 FPGA 进行 RTL 设计、建模、仿真、综合和优化。}
+      - category: {en: Programming Languages, zh: 编程语言}
+        skills: [C/C++, Python]
+        note:
+          only: pdf
+          value:
+            en: ""
+            zh: 掌握基本的 C/C++、Python 编程技能，能够实现软硬件协同设计、架构级建模与性能分析、自动化设计空间探索等任务。
+      - category: {en: CAD Tools, zh: 计算机辅助设计工具}
+        skills: [Vivado, Vitis HLS, Catapult HLS, Cadence Virtuoso]
+        note:
+          only: pdf
+          value:
+            en: ""
+            zh: 掌握 Vivado、Vitis HLS、等面向 FPGA 的设计工具，以及 Catapult HLS、Cadence Virtuoso 等面向 ASIC/VLSI 的设计工具。熟悉 tcl 脚本。
+      - only: pdf
+        category: {en: Others, zh: 其他}
+        note:
+          en: Understand AI/LLM inference principles and common methods for graph/sparse processing.
+          zh: 了解 AI/大模型推理工作原理以及图处理/稀疏矩阵处理常用方法。
 
-footer: >-
-  Adopted from a [Jekyll theme from Sharath Kumar](https://github.com/sharu725/online-cv),
-  which is oringinally designed by [Xiaoying Riley](https://themes.3rdwavemedia.com/).
+footer:
+  en: >-
+    Adopted from a [Jekyll theme from Sharath Kumar](https://github.com/sharu725/online-cv),
+    which is oringinally designed by [Xiaoying Riley](https://themes.3rdwavemedia.com/).
+  zh: "本站改编自 [Sharath Kumar 的 Jekyll 主题](https://github.com/sharu725/online-cv)，该主题最初由 [Xiaoying Riley](https://themes.3rdwavemedia.com/) 设计。"
